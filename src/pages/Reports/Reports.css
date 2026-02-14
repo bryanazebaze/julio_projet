@@ -1,0 +1,247 @@
+.reports-page { padding: 20px; background: #f8fafc; min-height: 100vh; }
+.reports-header { 
+    display: flex; justify-content: space-between; align-items: center; 
+    margin-bottom: 25px; flex-wrap: wrap; gap: 15px; 
+}
+
+/* Sélecteur de date élégant */
+.date-selector {
+    display: flex; align-items: center; gap: 10px;
+    background: white; padding: 8px 15px; border-radius: 12px;
+    border: 2px solid #e2e8f0; color: #64748b;
+}
+.date-selector input { border: none; outline: none; font-weight: 700; color: #1e293b; font-family: inherit; }
+
+/* Stats Grid */
+.stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px; margin-bottom: 30px;
+}
+.stat-card {
+    background: white; padding: 20px; border-radius: 18px;
+    display: flex; align-items: center; gap: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #f1f5f9;
+}
+.stat-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.stat-icon.revenue { background: #eff6ff; color: #2563eb; }
+.stat-icon.orders { background: #f0fdf4; color: #16a34a; }
+.stat-icon.items { background: #f5f3ff; color: #8b5cf6; }
+
+.stat-content .label { font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 700; }
+.stat-content .value { display: block; font-size: 18px; font-weight: 900; color: #1e293b; }
+
+/* Historique Table */
+.history-section { background: white; border-radius: 20px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.section-header h3 { font-size: 16px; display: flex; align-items: center; gap: 8px; margin: 0; }
+.date-badge { background: #1e293b; color: white; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+
+.history-table { width: 100%; border-collapse: collapse; }
+.history-table th { text-align: left; padding: 12px; font-size: 11px; color: #64748b; text-transform: uppercase; border-bottom: 2px solid #f1f5f9; }
+.history-row td { padding: 15px 12px; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+.history-row.highlight { background: #f0f7ff; }
+
+.time { font-size: 11px; color: #94a3b8; font-weight: 600; }
+.text-blue { color: #2563eb; }
+.status-dot { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; }
+.status-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; }
+.status-dot.paid { color: #16a34a; }
+.status-dot.paid::before { background: #16a34a; }
+.status-dot.pending { color: #ea580c; }
+.status-dot.pending::before { background: #ea580c; }
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 700px) {
+    .reports-header { flex-direction: column; align-items: stretch; }
+    .stats-grid { grid-template-columns: 1fr; }
+    
+    .history-table thead { display: none; }
+    .history-row {
+        display: block; border: 1px solid #e2e8f0; border-radius: 12px;
+        margin-bottom: 15px; padding: 8px; background: white;
+    }
+    .history-row td {
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 8px 10px; border-bottom: 1px solid #f1f5f9; text-align: right;
+    }
+    .history-row td:last-child { border-bottom: none; }
+    .history-row td::before {
+        content: attr(data-label); font-weight: 800; color: #64748b;
+        font-size: 10px; text-transform: uppercase;
+    }
+    
+    .history-row.highlight { border-left: 4px solid #2563eb; }
+}
+
+
+/* Style pour l'icône et la carte bénéfice */
+.stat-icon.profit { background: #f0fdf4; color: #16a34a; }
+.text-green { color: #16a34a !important; }
+
+/* Groupe de montant dans le tableau */
+.amount-group {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.profit-sub {
+    color: #16a34a;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.time-sub {
+    font-size: 10px;
+    color: #94a3b8;
+    display: block;
+}
+
+/* Correction responsive pour l'alignement sur mobile */
+@media (max-width: 700px) {
+    .history-row td[data-label="Total & Bénéf."] {
+        flex-direction: column;
+        align-items: flex-end;
+    }
+    
+    .profit-card {
+        border-left: 4px solid #16a34a;
+    }
+}
+
+.text-green { color: #16a34a !important; }
+.text-blue { color: #2563eb !important; }
+
+.info-cell {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-cell small {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.time-sub {
+    font-size: 10px;
+    color: #94a3b8;
+    display: block;
+}
+
+/* Responsive : on s'assure que Capital et Bénéfice restent clairs sur mobile */
+@media (max-width: 700px) {
+    .history-row td[data-label="Capital (Base)"],
+    .history-row td[data-label="Bénéfice"] {
+        justify-content: space-between;
+    }
+}
+
+
+
+/* --- SECTION GLOBAUX --- */
+.global-reports-section {
+    margin-bottom: 30px;
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 20px;
+    color: white;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.global-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.global-stat-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.global-stat-card.capital .global-stat-icon { color: #60a5fa; }
+.global-stat-card.profit .global-stat-icon { color: #4ade80; }
+
+.global-stat-info { display: flex; flex-direction: column; }
+.global-label { font-size: 10px; opacity: 0.7; text-transform: uppercase; font-weight: 700; }
+.global-value { font-size: 1.2rem; font-weight: 900; }
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 700px) {
+    .global-stats-grid {
+        grid-template-columns: 1fr; /* Une seule colonne sur mobile */
+    }
+    
+    .global-value {
+        font-size: 1.1rem;
+    }
+
+    .global-reports-section {
+        padding: 15px;
+    }
+}
+
+
+
+/* --- STYLE DU LOADER --- */
+.reports-loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+    background-color: #f8fafc;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+}
+
+.loader-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.spinner-icon {
+    color: #2563eb;
+    animation: spin 1s linear infinite;
+}
+
+.loader-content p {
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

@@ -1,0 +1,52 @@
+/* src/components/Navbar/NavbarResponsive.css */
+
+@media (max-width: 768px) {
+  /* On cache la sidebar par défaut sur mobile ou on la réduit */
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    z-index: 1001;
+  }
+
+  /* Ajustement du contenu principal dans App.css (à prévoir) */
+  /* .content-area { margin-left: 0 !important; } */
+
+  .nav-menu {
+    display: none; /* Caché par défaut */
+    background-color: #1e293b;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+  }
+
+  /* Quand le menu est ouvert */
+  .nav-menu.mobile-open {
+    display: flex;
+  }
+
+  .sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 24px;
+  }
+
+  /* Bouton Burger */
+  .menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+  }
+}
+
+@media (min-width: 769px) {
+  .menu-toggle {
+    display: none;
+  }
+}

@@ -1,0 +1,152 @@
+/* --- CONFIGURATION PC (Par défaut) --- */
+.sidebar {
+  width: 260px;
+  height: 100vh;
+  background-color: #1e293b;
+  color: white;
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  transition: transform 0.3s ease-in-out;
+}
+
+.sidebar-header { padding: 24px; }
+.sidebar-header h1 { font-size: 1.25rem; margin: 0; }
+.sidebar-header p { font-size: 0.75rem; color: #94a3b8; }
+
+.nav-menu { margin-top: 20px; flex: 1; }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  text-decoration: none;
+  color: #cbd5e1;
+  transition: all 0.3s ease;
+}
+
+.nav-item.active { background-color: #2563eb; color: white; }
+
+/* Cacher les boutons de contrôle sur PC */
+.mobile-menu-btn, .close-menu-btn { display: none; }
+
+/* --- CONFIGURATION MOBILE (< 768px) --- */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%); /* Cachée à gauche */
+    box-shadow: 10px 0 15px rgba(0,0,0,0.3);
+  }
+
+  .sidebar.open {
+    transform: translateX(0); /* Glisse vers l'intérieur */
+  }
+
+  /* Bouton pour ouvrir (Flottant en haut à gauche) */
+  .mobile-menu-btn {
+    display: flex;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 999;
+    background: #1e293b;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .close-menu-btn {
+    display: block;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+  }
+
+  .header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Overlay qui couvre tout le body */
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    backdrop-filter: blur(2px);
+  }
+}
+
+/* --- FOOTER DE LA SIDEBAR (Profil & Logout) --- */
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 0 5px;
+}
+
+.user-icon {
+    color: #94a3b8;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-email {
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    text-transform: capitalize;
+}
+
+.user-status {
+    font-size: 11px;
+    color: #10b981; /* Vert */
+    font-weight: 600;
+}
+
+.logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    background: #ef4444; /* Rouge professionnel */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+/* Ajustement pour mobile */
+@media (max-width: 768px) {
+    .sidebar-footer {
+        padding: 15px;
+    }
+}

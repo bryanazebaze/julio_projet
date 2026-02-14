@@ -1,0 +1,61 @@
+:root { --blue: #007aff; --text: #1d1d1f; --gray: #86868b; --red: #ff3b30; --green: #34c759; }
+
+.orders-container { padding: 30px; max-width: 1200px; margin: 0 auto; background: #f5f5f7; min-height: 100vh; }
+.orders-top-bar h1 { font-size: 28px; font-weight: 800; margin-bottom: 5px; color: var(--text); }
+
+/* --- PC VIEW (TABLEAU) --- */
+.pc-view { margin-top: 25px; }
+.glass-card { background: white; border-radius: 20px; border: 1px solid #e5e5e7; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+.orders-table { width: 100%; border-collapse: collapse; }
+.orders-table th { background: #fafafa; padding: 15px 20px; text-align: left; font-size: 12px; color: var(--gray); text-transform: uppercase; }
+.orders-table td { padding: 15px 20px; border-bottom: 1px solid #f2f2f2; }
+
+.it-badge { background: #f2f2f7; padding: 4px 10px; border-radius: 8px; font-size: 12px; margin-right: 5px; }
+.stat-pill { padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.stat-pill.is-paid { background: #e3f9e5; color: var(--green); }
+.stat-pill.is-pending { background: #fff5e6; color: #ff9500; }
+
+/* --- MOBILE VIEW (CARDS) --- */
+.mobile-view { display: none; flex-direction: column; gap: 15px; margin-top: 20px; }
+.order-m-card { background: white; border-radius: 20px; padding: 18px; border: 1px solid #eee; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+.m-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.u-name { font-weight: 800; font-size: 16px; }
+.m-stat-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-left: 8px; }
+.bg-green { background: var(--green); }
+.bg-orange { background: #ff9500; }
+
+.m-item-line { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 5px; color: #444; }
+.m-card-footer { border-top: 1px solid #f2f2f2; margin-top: 12px; padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.m-price { font-size: 18px; font-weight: 800; color: var(--blue); }
+.m-btns { display: flex; gap: 8px; align-items: center; }
+
+.m-btn-val { flex: 1; background: var(--blue); color: white; border: none; padding: 12px; border-radius: 12px; font-weight: 700; }
+.m-btn-nego { background: #f2f2f7; border: none; padding: 12px; border-radius: 12px; font-weight: 600; color: var(--text); }
+
+/* --- MODALES --- */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 3000; padding: 15px; }
+.invoice-modal, .nego-sheet { background: white; border-radius: 28px; width: 100%; max-width: 380px; padding: 25px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+
+.preview-area { background: #f2f2f7; padding: 15px; border-radius: 20px; margin: 15px 0; }
+.real-invoice-doc { background: white; padding: 20px; border-radius: 10px; font-family: monospace; }
+.inv-header { text-align: center; border-bottom: 1px dashed #ccc; padding-bottom: 10px; margin-bottom: 10px; }
+.inv-total { margin-top: 15px; font-weight: 800; font-size: 18px; text-align: right; border-top: 2px solid black; padding-top: 10px; }
+
+.modal-actions { display: flex; flex-direction: column; gap: 10px; }
+.btn-share-native { background: var(--blue); color: white; border: none; padding: 16px; border-radius: 15px; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.btn-download-pdf { background: #f2f2f7; color: var(--text); border: none; padding: 12px; border-radius: 15px; font-weight: 600; }
+
+.nego-input-wrapper { display: flex; align-items: center; background: #f2f2f7; padding: 15px; border-radius: 15px; margin: 20px 0; }
+.nego-input-wrapper input { background: transparent; border: none; width: 100%; font-size: 24px; font-weight: 800; outline: none; }
+.btn-save-nego { width: 100%; background: var(--text); color: white; border: none; padding: 15px; border-radius: 15px; font-weight: 700; }
+
+.btn-circ { width: 40px; height: 40px; border-radius: 12px; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.btn-circ.blue { background: #eef6ff; color: var(--blue); }
+.btn-circ.red { background: #fff1f0; color: var(--red); }
+.btn-circ.gray { background: #f2f2f7; color: var(--gray); }
+
+@media (max-width: 768px) {
+  .pc-view { display: none; }
+  .mobile-view { display: flex; }
+  .orders-container { padding: 15px; }
+}

@@ -1,0 +1,88 @@
+/* --- Global & Layout --- */
+.clients-page { padding: 20px; background: #f8fafc; min-height: 100vh; }
+.clients-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.btn-primary-elegant { background: #2563eb; color: white; padding: 10px 18px; border-radius: 12px; border: none; display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; }
+
+/* --- Table Design (Desktop) --- */
+.clients-container { background: white; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); overflow: hidden; }
+.clients-table { width: 100%; border-collapse: collapse; }
+.clients-table th { background: #f8fafc; padding: 14px 20px; text-align: left; color: #64748b; font-size: 11px; font-weight: 700; text-transform: uppercase; border-bottom: 1px solid #f1f5f9; }
+.client-row td { padding: 14px 20px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+
+/* Cellules spécifiques */
+.col-name { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 36px; height: 36px; background: #e2e8f0; color: #475569; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; }
+.client-name { font-weight: 600; color: #1e293b; font-size: 14px; }
+
+.contact-wrapper { display: flex; flex-direction: column; gap: 2px; }
+.contact-info { display: flex; align-items: center; gap: 6px; color: #64748b; font-size: 13px; }
+
+.type-tag { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.type-tag.simple { background: #f1f5f9; color: #475569; }
+.type-tag.revendeur { background: #eff6ff; color: #2563eb; }
+
+/* Actions */
+.cell-actions { display: flex; gap: 8px; }
+.action-btn { border: none; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.action-btn.edit { background: #eff6ff; color: #2563eb; }
+.action-btn.delete { background: #fef2f2; color: #ef4444; }
+
+/* --- Modale Compacte --- */
+.modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 2000; padding: 10px; }
+.premium-modal { background: white; width: 100%; max-width: 400px; border-radius: 16px; padding: 20px; max-height: 95vh; overflow-y: auto; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.form-premium { display: flex; flex-direction: column; gap: 12px; }
+.form-group label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; margin-bottom: 4px; display: block; }
+.form-premium input, .form-premium select { height: 42px; width: 100%; border: 2px solid #f1f5f9; border-radius: 10px; padding: 0 12px; font-size: 16px; outline: none; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-validate { height: 48px; background: #2563eb; color: white; border-radius: 12px; font-weight: 800; border: none; cursor: pointer; margin-top: 10px; }
+
+/* --- RESPONSIVE MOBILE (Affichage en Cartes) --- */
+@media (max-width: 650px) {
+    .clients-page { padding: 10px; }
+    .btn-text { display: none; }
+    
+    /* On cache l'entête du tableau */
+    .clients-table thead { display: none; }
+
+    /* On transforme chaque ligne en carte */
+    .client-row {
+        display: block;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 15px;
+        margin-bottom: 15px;
+        padding: 5px;
+    }
+
+    .client-row td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: right;
+        padding: 10px 12px;
+        border-bottom: 1px solid #f1f5f9;
+        font-size: 12px;
+    }
+
+    .client-row td:last-child { border-bottom: none; }
+
+    /* Injection du label */
+    .client-row td::before {
+        content: attr(data-label);
+        font-weight: 800;
+        color: #64748b;
+        font-size: 10px;
+        text-transform: uppercase;
+    }
+
+    /* Ajustements visuels */
+    .col-name { justify-content: flex-end; }
+    .avatar { width: 28px; height: 28px; font-size: 10px; }
+    .contact-wrapper { align-items: flex-end; }
+    .cell-actions { justify-content: flex-end; }
+
+    /* Fix Modale Mobile */
+    .modal-overlay { align-items: flex-start; padding-top: 20px; }
+    .form-row { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,196 @@
+/* --- Conteneur et Table --- */
+.inventory-container {
+    background-color: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.inventory-table th {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 2px solid #f1f5f9;
+    color: #64748b;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.inventory-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+    color: #1e293b;
+}
+
+/* --- Badge Image --- */
+.product-image-badge {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-image-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- Modale et Formulaire --- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.close-modal-btn {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+}
+
+.image-upload-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 20px;
+}
+
+.image-preview-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-preview-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.file-input-hidden {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.form-elegant {
+    display: grid;
+    gap: 15px;
+}
+
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-field label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.input-field input {
+    padding: 12px;
+    border: 2px solid #f1f5f9;
+    border-radius: 12px;
+    font-size: 16px; /* Taille 16px pour éviter le zoom iOS */
+}
+
+.btn-save {
+    background: #2563eb;
+    color: white;
+    padding: 16px;
+    border-radius: 14px;
+    border: none;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* --- OPTIMISATION RESPONSIVE FINALE --- */
+@media (max-width: 768px) {
+    .inventory-container {
+        padding: 5px;
+        border-radius: 8px;
+    }
+
+    .inventory-table th, 
+    .inventory-table td {
+        padding: 8px 2px; 
+        font-size: 10px; /* Taille minimale pour tout afficher */
+        letter-spacing: -0.3px;
+    }
+
+    /* Ajustement des largeurs colonnes */
+    .inventory-table th:nth-child(1), .inventory-table td:nth-child(1) { width: 35px; } /* Image */
+    .sku-cell { max-width: 65px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .product-image-badge {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+    }
+
+    .edit-action-btn { padding: 4px; }
+
+    /* Ajustement Modale et Formulaire */
+    .modal-content {
+        width: 95%;
+        padding: 20px 15px;
+    }
+
+    .form-grid-2 {
+        grid-template-columns: 1fr; /* Passage en une colonne sur mobile */
+        gap: 12px;
+    }
+
+    .input-field input {
+        height: 45px; /* Plus facile à cliquer */
+    }
+}
